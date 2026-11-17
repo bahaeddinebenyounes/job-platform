@@ -5,7 +5,7 @@ import { logoUrl } from "@/lib/storage/logo";
 import { getMyCompany } from "@/modules/employer/company/service";
 import { HIRING_LABELS } from "@/modules/employer/company/constants";
 import { HiringStatusForm } from "@/components/employer/HiringStatusForm";
-
+import Link from "next/link";
 const BADGE = {
   ACTIVELY_HIRING: "bg-green-100 text-green-800",
   OPEN_TO_APPLICATIONS: "bg-amber-100 text-amber-800",
@@ -38,6 +38,11 @@ export default async function CompanyPage() {
             </span>
           </div>
         </div>
+        {c.slug && (
+  <Link href={`/companies/${c.slug}`} className="inline-block text-sm text-blue-600 hover:underline">
+    Voir ma page publique →
+  </Link>
+)}
         {c.hiringNote && <p className="text-sm text-gray-600">{c.hiringNote}</p>}
         <p className="text-sm text-gray-600">
           {[c.industry, c.employeeCount && `${c.employeeCount} employés`, c.place?.name]
