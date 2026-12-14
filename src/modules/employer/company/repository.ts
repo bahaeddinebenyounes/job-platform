@@ -10,7 +10,14 @@ type CreateData = Omit<CompanyInput, "firstName" | "lastName" | "jobTitle"> & {
 export const companyRepository = {
   slugExists: async (slug: string) => (await prisma.company.count({ where: { slug } })) > 0,
   placeExists: async (id: string) => (await prisma.place.count({ where: { id } })) > 0,
-  findById: (id: string) => prisma.company.findUnique({ where: { id }, include: { place: true } }),
+  findById: (id: string) =>
+    prisma.company.findUnique({
+      where: { id },
+      include: {
+        place: true,
+        _count: { select: { followers: true, jobs: true, posts: true } },
+      },
+    }),
     // Le companyId vient de la session, jamais du formulaire.
   updateHiring: (companyId: string, data: HiringStatusInput) =>
     prisma.company.update({

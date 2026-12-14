@@ -45,3 +45,11 @@ next-env.d.ts
 /src/generated
 /public/uploads
 /uploads
+
+/ml/.venv
+/ml/cvs
+/storage/private/cvs
+ml.zip
+__pycache__/
+*.pyc
+*.zip

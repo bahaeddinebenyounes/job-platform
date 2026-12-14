@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
 
-// Vue publique : on sélectionne explicitement, jamais de "include" complet.
 const listSelect = {
   id: true,
   name: true,
@@ -12,16 +11,13 @@ const listSelect = {
   place: { select: { name: true } },
 } as const;
 
-const activeJobs = () => {
-  const now = new Date();
-  return {
-    status: "PUBLISHED" as const,
-    OR: [{ deadline: null }, { deadline: { gte: now } }],
-  };
-};
+const activeJobs = () => ({
+  status: "PUBLISHED" as const,
+  OR: [{ deadline: null }, { deadline: { gte: new Date() } }],
+});
 
-export async function searchCompanies(f: { q?: string; industry?: string; placeId?: string }) {
-  const rows = await prisma.company.findMany({
+export function searchCompanies(f: { q?: string; industry?: string; placeId?: string }) {
+  return prisma.company.findMany({
     where: {
       slug: { not: null },
       ...(f.q ? { name: { contains: f.q, mode: "insensitive" as const } } : {}),
@@ -32,30 +28,27 @@ export async function searchCompanies(f: { q?: string; industry?: string; placeI
     take: 50,
     select: { ...listSelect, _count: { select: { jobs: { where: activeJobs() } } } },
   });
-  return rows;
 }
 
-export async function getPublicCompany(slug: string) {
-  return prisma.company.findUnique({
+export async function getPublicCompany(slug: string, viewerId?: string) {
+  const company = await prisma.company.findUnique({
     where: { slug },
     select: {
       ...listSelect,
+      bannerKey: true,
+      tagline: true,
       description: true,
       size: true,
       website: true,
       contactEmail: true,
       hiringNote: true,
+      _count: { select: { followers: true } },
       jobs: {
         where: activeJobs(),
         orderBy: { publishedAt: "desc" },
         take: 30,
         select: {
-          id: true,
-          title: true,
-          contractType: true,
-          workMode: true,
-          publishedAt: true,
-          deadline: true,
+          id: true, title: true, contractType: true, workMode: true, deadline: true,
           place: { select: { name: true } },
           profession: { select: { nameFr: true } },
         },
@@ -63,14 +56,23 @@ export async function getPublicCompany(slug: string) {
       posts: {
         where: { isPublished: true },
         orderBy: { createdAt: "desc" },
-        take: 20,
+        take: 30,
         select: {
           id: true, type: true, title: true, content: true,
           imageKeys: true, videoUrl: true, createdAt: true,
+          _count: { select: { likes: true } },
+          likes: viewerId ? { where: { userId: viewerId }, select: { userId: true } } : false,
         },
       },
     },
   });
+  if (!company) return null;
+
+  const following = viewerId
+    ? (await prisma.companyFollow.count({ where: { userId: viewerId, companyId: company.id } })) > 0
+    : false;
+
+  return { ...company, following };
 }
 
 export const listPlaces = () => prisma.place.findMany({ orderBy: { name: "asc" } });

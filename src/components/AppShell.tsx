@@ -9,6 +9,7 @@ const CANDIDATE_NAV: NavItem[] = [
   { href: "/candidate/cv", label: "CV", icon: "cv" },
   { href: "/candidate/applications", label: "Applications", icon: "applications" },
   { href: "/candidate/recommendations", label: "Matches", icon: "recommendations" },
+  { href: "/companies", label: "Entreprises", icon: "company" },
 ];
 
 // Your colleague adds the employer links here
@@ -18,6 +19,7 @@ const EMPLOYER_NAV: NavItem[] = [
   { href: "/employer/jobs", label: "Offres", icon: "jobs" },
   { href: "/employer/candidates", label: "Candidats", icon: "candidates" },
   { href: "/employer/posts", label: "Publications", icon: "posts" },
+  { href: "/companies", label: "Découvrir les entreprises", icon: "company" },
 ];
 function initials(name?: string | null) {
   if (!name) return "?";

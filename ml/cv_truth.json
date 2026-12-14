@@ -1,0 +1,2096 @@
+[
+ {
+  "id": "cv000",
+  "profession": "web-developer",
+  "city": "Tunis",
+  "years": 4,
+  "skills": [
+   "TypeScript",
+   "Git",
+   "React"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv001",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 5,
+  "skills": [
+   "Lecture de schémas",
+   "Installation électrique",
+   "Câblage",
+   "Dépannage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv002",
+  "profession": "accountant",
+  "city": "Bizerte",
+  "years": 5,
+  "skills": [
+   "Fiscalité",
+   "Excel",
+   "Paie"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv003",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 12,
+  "skills": [
+   "Node.js",
+   "TypeScript",
+   "PostgreSQL",
+   "Next.js",
+   "Git",
+   "Docker",
+   "React"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv004",
+  "profession": "accountant",
+  "city": "Hammamet",
+  "years": 5,
+  "skills": [
+   "Fiscalité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv005",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 8,
+  "skills": [
+   "React",
+   "Node.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv006",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 5,
+  "skills": [
+   "Paie",
+   "Sage",
+   "Excel",
+   "Fiscalité",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv007",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 6,
+  "skills": [
+   "UI design",
+   "Branding",
+   "Photoshop",
+   "Figma"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv008",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 8,
+  "skills": [
+   "Photoshop",
+   "UI design",
+   "Figma",
+   "Illustrator",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv009",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 10,
+  "skills": [
+   "Installation électrique",
+   "Lecture de schémas"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv010",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 5,
+  "skills": [
+   "Comptabilité",
+   "Fiscalité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv011",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 5,
+  "skills": [
+   "Fiscalité",
+   "Sage",
+   "Comptabilité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv012",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 0,
+  "skills": [
+   "Illustrator",
+   "Figma",
+   "Photoshop",
+   "UI design"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv013",
+  "profession": "graphic-designer",
+  "city": "Tunis",
+  "years": 2,
+  "skills": [
+   "Figma",
+   "Photoshop",
+   "Illustrator",
+   "UI design",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv014",
+  "profession": "graphic-designer",
+  "city": "Sousse",
+  "years": 3,
+  "skills": [
+   "Illustrator",
+   "Branding",
+   "Figma",
+   "Photoshop",
+   "UI design"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv015",
+  "profession": "web-developer",
+  "city": "Nabeul",
+  "years": 12,
+  "skills": [
+   "Node.js",
+   "React",
+   "PostgreSQL"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv016",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 3,
+  "skills": [
+   "Git",
+   "Next.js",
+   "Docker",
+   "Node.js",
+   "TypeScript"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv017",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 3,
+  "skills": [
+   "Photoshop",
+   "Figma",
+   "UI design"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv018",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 10,
+  "skills": [
+   "Figma",
+   "Photoshop",
+   "Branding",
+   "UI design",
+   "Illustrator"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv019",
+  "profession": "accountant",
+  "city": "Nabeul",
+  "years": 5,
+  "skills": [
+   "Paie",
+   "Excel",
+   "Sage",
+   "Fiscalité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv020",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 6,
+  "skills": [
+   "Sage",
+   "Comptabilité",
+   "Paie"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv021",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 4,
+  "skills": [
+   "Lecture de schémas",
+   "Installation électrique",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv022",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 0,
+  "skills": [
+   "Photoshop",
+   "Branding",
+   "UI design"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv023",
+  "profession": "web-developer",
+  "city": "Tunis",
+  "years": 2,
+  "skills": [
+   "React",
+   "Next.js",
+   "Git",
+   "Node.js"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv024",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 6,
+  "skills": [
+   "Node.js",
+   "React",
+   "Next.js",
+   "Git",
+   "Docker",
+   "TypeScript",
+   "PostgreSQL"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv025",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 5,
+  "skills": [
+   "PostgreSQL",
+   "TypeScript",
+   "Node.js"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv026",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 4,
+  "skills": [
+   "Lecture de schémas",
+   "Câblage",
+   "Dépannage",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv027",
+  "profession": "electrician",
+  "city": "Sfax",
+  "years": 12,
+  "skills": [
+   "Lecture de schémas",
+   "Installation électrique",
+   "Dépannage",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv028",
+  "profession": "accountant",
+  "city": "Bizerte",
+  "years": 3,
+  "skills": [
+   "Paie",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv029",
+  "profession": "graphic-designer",
+  "city": "Sousse",
+  "years": 1,
+  "skills": [
+   "Figma",
+   "UI design",
+   "Photoshop"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv030",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 2,
+  "skills": [
+   "Git",
+   "TypeScript",
+   "React",
+   "Next.js"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv031",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 6,
+  "skills": [
+   "Node.js",
+   "Next.js",
+   "Git",
+   "React",
+   "PostgreSQL",
+   "Docker",
+   "TypeScript"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv032",
+  "profession": "electrician",
+  "city": "Bizerte",
+  "years": 1,
+  "skills": [
+   "Lecture de schémas",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv033",
+  "profession": "electrician",
+  "city": "Sfax",
+  "years": 3,
+  "skills": [
+   "Lecture de schémas",
+   "Dépannage",
+   "Câblage",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv034",
+  "profession": "electrician",
+  "city": "Sousse",
+  "years": 1,
+  "skills": [
+   "Installation électrique",
+   "Lecture de schémas",
+   "Dépannage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv035",
+  "profession": "graphic-designer",
+  "city": "Sfax",
+  "years": 4,
+  "skills": [
+   "Illustrator",
+   "Branding",
+   "Figma",
+   "Photoshop",
+   "UI design"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv036",
+  "profession": "electrician",
+  "city": "Bizerte",
+  "years": 6,
+  "skills": [
+   "Lecture de schémas",
+   "Dépannage"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv037",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 4,
+  "skills": [
+   "Branding",
+   "UI design",
+   "Illustrator",
+   "Figma"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv038",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 0,
+  "skills": [
+   "Excel",
+   "Fiscalité",
+   "Comptabilité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv039",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 3,
+  "skills": [
+   "Câblage",
+   "Installation électrique",
+   "Dépannage"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv040",
+  "profession": "electrician",
+  "city": "Bizerte",
+  "years": 8,
+  "skills": [
+   "Câblage",
+   "Dépannage",
+   "Lecture de schémas"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv041",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 1,
+  "skills": [
+   "Fiscalité",
+   "Sage",
+   "Excel",
+   "Paie"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv042",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 3,
+  "skills": [
+   "Branding",
+   "Illustrator",
+   "Figma",
+   "Photoshop",
+   "UI design"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv043",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 3,
+  "skills": [
+   "Sage",
+   "Fiscalité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv044",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 2,
+  "skills": [
+   "Installation électrique",
+   "Câblage",
+   "Lecture de schémas"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv045",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 4,
+  "skills": [
+   "Excel",
+   "Sage",
+   "Paie"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv046",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 10,
+  "skills": [
+   "Photoshop",
+   "Figma",
+   "Illustrator",
+   "UI design"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv047",
+  "profession": "electrician",
+  "city": "Sfax",
+  "years": 8,
+  "skills": [
+   "Dépannage",
+   "Installation électrique",
+   "Lecture de schémas",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv048",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 8,
+  "skills": [
+   "Dépannage",
+   "Lecture de schémas",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv049",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 6,
+  "skills": [
+   "React",
+   "Node.js",
+   "Next.js",
+   "Docker",
+   "TypeScript",
+   "Git",
+   "PostgreSQL"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv050",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 2,
+  "skills": [
+   "Excel",
+   "Comptabilité",
+   "Fiscalité",
+   "Paie",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv051",
+  "profession": "web-developer",
+  "city": "Hammamet",
+  "years": 4,
+  "skills": [
+   "Docker",
+   "PostgreSQL",
+   "Git",
+   "Next.js",
+   "TypeScript"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv052",
+  "profession": "web-developer",
+  "city": "Nabeul",
+  "years": 4,
+  "skills": [
+   "Git",
+   "TypeScript",
+   "Node.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv053",
+  "profession": "web-developer",
+  "city": "Hammamet",
+  "years": 8,
+  "skills": [
+   "Git",
+   "Node.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv054",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 3,
+  "skills": [
+   "Comptabilité",
+   "Excel",
+   "Fiscalité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv055",
+  "profession": "electrician",
+  "city": "Sousse",
+  "years": 12,
+  "skills": [
+   "Lecture de schémas",
+   "Dépannage",
+   "Câblage",
+   "Installation électrique"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv056",
+  "profession": "graphic-designer",
+  "city": "Bizerte",
+  "years": 8,
+  "skills": [
+   "Figma",
+   "UI design",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv057",
+  "profession": "accountant",
+  "city": "Hammamet",
+  "years": 1,
+  "skills": [
+   "Fiscalité",
+   "Paie",
+   "Sage",
+   "Excel",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv058",
+  "profession": "web-developer",
+  "city": "Hammamet",
+  "years": 6,
+  "skills": [
+   "Node.js",
+   "React",
+   "Git",
+   "Next.js",
+   "Docker",
+   "PostgreSQL"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv059",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 0,
+  "skills": [
+   "Illustrator",
+   "Photoshop",
+   "UI design",
+   "Branding",
+   "Figma"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv060",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 10,
+  "skills": [
+   "Comptabilité",
+   "Paie",
+   "Fiscalité",
+   "Excel",
+   "Sage"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv061",
+  "profession": "web-developer",
+  "city": "Tunis",
+  "years": 5,
+  "skills": [
+   "TypeScript",
+   "React",
+   "Node.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv062",
+  "profession": "accountant",
+  "city": "Bizerte",
+  "years": 1,
+  "skills": [
+   "Comptabilité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv063",
+  "profession": "accountant",
+  "city": "Nabeul",
+  "years": 6,
+  "skills": [
+   "Excel",
+   "Fiscalité",
+   "Paie"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv064",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 8,
+  "skills": [
+   "Photoshop",
+   "Branding",
+   "Figma",
+   "UI design",
+   "Illustrator"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv065",
+  "profession": "electrician",
+  "city": "Sousse",
+  "years": 8,
+  "skills": [
+   "Lecture de schémas",
+   "Installation électrique",
+   "Câblage"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv066",
+  "profession": "accountant",
+  "city": "Nabeul",
+  "years": 6,
+  "skills": [
+   "Excel",
+   "Paie",
+   "Fiscalité",
+   "Comptabilité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv067",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 1,
+  "skills": [
+   "Paie",
+   "Fiscalité",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv068",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 8,
+  "skills": [
+   "Excel",
+   "Comptabilité",
+   "Paie"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv069",
+  "profession": "graphic-designer",
+  "city": "Tunis",
+  "years": 1,
+  "skills": [
+   "Illustrator",
+   "UI design"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv070",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 0,
+  "skills": [
+   "Câblage",
+   "Dépannage"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv071",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 4,
+  "skills": [
+   "Paie",
+   "Comptabilité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv072",
+  "profession": "accountant",
+  "city": "Nabeul",
+  "years": 6,
+  "skills": [
+   "Sage",
+   "Excel",
+   "Fiscalité",
+   "Paie"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv073",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 8,
+  "skills": [
+   "Node.js",
+   "PostgreSQL"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv074",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 4,
+  "skills": [
+   "Paie",
+   "Sage",
+   "Comptabilité",
+   "Excel",
+   "Fiscalité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv075",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 10,
+  "skills": [
+   "Installation électrique",
+   "Dépannage",
+   "Lecture de schémas"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv076",
+  "profession": "electrician",
+  "city": "Hammamet",
+  "years": 4,
+  "skills": [
+   "Lecture de schémas",
+   "Dépannage",
+   "Câblage",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv077",
+  "profession": "graphic-designer",
+  "city": "Bizerte",
+  "years": 12,
+  "skills": [
+   "Photoshop",
+   "UI design",
+   "Figma",
+   "Illustrator",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv078",
+  "profession": "accountant",
+  "city": "Hammamet",
+  "years": 3,
+  "skills": [
+   "Fiscalité",
+   "Paie",
+   "Excel"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv079",
+  "profession": "electrician",
+  "city": "Bizerte",
+  "years": 6,
+  "skills": [
+   "Câblage",
+   "Dépannage",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv080",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 0,
+  "skills": [
+   "UI design",
+   "Illustrator"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv081",
+  "profession": "graphic-designer",
+  "city": "Bizerte",
+  "years": 4,
+  "skills": [
+   "Illustrator",
+   "Figma",
+   "UI design",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv082",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 5,
+  "skills": [
+   "UI design",
+   "Illustrator",
+   "Branding"
+  ],
+  "degree": "Master en design numérique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv083",
+  "profession": "graphic-designer",
+  "city": "Sousse",
+  "years": 3,
+  "skills": [
+   "Illustrator",
+   "UI design"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv084",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 4,
+  "skills": [
+   "Next.js",
+   "TypeScript",
+   "Docker",
+   "Git"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv085",
+  "profession": "web-developer",
+  "city": "Hammamet",
+  "years": 10,
+  "skills": [
+   "Node.js",
+   "React",
+   "Next.js",
+   "Docker",
+   "PostgreSQL",
+   "Git",
+   "TypeScript"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv086",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 5,
+  "skills": [
+   "React",
+   "Next.js",
+   "Git",
+   "Docker",
+   "TypeScript",
+   "PostgreSQL",
+   "Node.js"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv087",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 3,
+  "skills": [
+   "Installation électrique",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv088",
+  "profession": "web-developer",
+  "city": "Nabeul",
+  "years": 1,
+  "skills": [
+   "Next.js",
+   "React"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv089",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 12,
+  "skills": [
+   "Paie",
+   "Fiscalité",
+   "Excel",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv090",
+  "profession": "graphic-designer",
+  "city": "Nabeul",
+  "years": 0,
+  "skills": [
+   "UI design",
+   "Photoshop",
+   "Branding",
+   "Figma",
+   "Illustrator"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv091",
+  "profession": "accountant",
+  "city": "Bizerte",
+  "years": 12,
+  "skills": [
+   "Excel",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv092",
+  "profession": "electrician",
+  "city": "Nabeul",
+  "years": 3,
+  "skills": [
+   "Câblage",
+   "Installation électrique",
+   "Dépannage",
+   "Lecture de schémas"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv093",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 5,
+  "skills": [
+   "Câblage",
+   "Lecture de schémas"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv094",
+  "profession": "electrician",
+  "city": "Tunis",
+  "years": 12,
+  "skills": [
+   "Dépannage",
+   "Lecture de schémas",
+   "Câblage",
+   "Installation électrique"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv095",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 6,
+  "skills": [
+   "Next.js",
+   "PostgreSQL",
+   "React",
+   "Git",
+   "Node.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv096",
+  "profession": "web-developer",
+  "city": "Nabeul",
+  "years": 12,
+  "skills": [
+   "Git",
+   "Docker",
+   "PostgreSQL"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv097",
+  "profession": "electrician",
+  "city": "Sousse",
+  "years": 10,
+  "skills": [
+   "Dépannage",
+   "Installation électrique",
+   "Câblage"
+  ],
+  "degree": "Diplôme de technicien supérieur",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv098",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 12,
+  "skills": [
+   "Sage",
+   "Excel",
+   "Comptabilité",
+   "Fiscalité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv099",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 0,
+  "skills": [
+   "Node.js",
+   "Next.js",
+   "PostgreSQL",
+   "Git",
+   "TypeScript"
+  ],
+  "degree": "Master en génie logiciel",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv100",
+  "profession": "accountant",
+  "city": "Bizerte",
+  "years": 6,
+  "skills": [
+   "Fiscalité",
+   "Sage",
+   "Paie",
+   "Excel"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv101",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 1,
+  "skills": [
+   "Sage",
+   "Comptabilité",
+   "Fiscalité",
+   "Paie",
+   "Excel"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv102",
+  "profession": "web-developer",
+  "city": "Tunis",
+  "years": 5,
+  "skills": [
+   "Git",
+   "Next.js",
+   "Docker",
+   "React",
+   "PostgreSQL",
+   "Node.js",
+   "TypeScript"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv103",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 12,
+  "skills": [
+   "Fiscalité",
+   "Excel",
+   "Comptabilité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv104",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 3,
+  "skills": [
+   "Branding",
+   "Photoshop",
+   "UI design"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv105",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 3,
+  "skills": [
+   "Git",
+   "Docker",
+   "React",
+   "Next.js"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv106",
+  "profession": "electrician",
+  "city": "Bizerte",
+  "years": 4,
+  "skills": [
+   "Installation électrique",
+   "Lecture de schémas",
+   "Dépannage",
+   "Câblage"
+  ],
+  "degree": "Brevet de technicien en électricité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv107",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 5,
+  "skills": [
+   "Paie",
+   "Excel",
+   "Comptabilité",
+   "Sage",
+   "Fiscalité"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv108",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 2,
+  "skills": [
+   "Branding",
+   "UI design",
+   "Illustrator",
+   "Figma",
+   "Photoshop"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv109",
+  "profession": "accountant",
+  "city": "Tunis",
+  "years": 1,
+  "skills": [
+   "Excel",
+   "Comptabilité",
+   "Paie",
+   "Sage",
+   "Fiscalité"
+  ],
+  "degree": "Master en finance",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv110",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 10,
+  "skills": [
+   "Comptabilité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv111",
+  "profession": "accountant",
+  "city": "Sfax",
+  "years": 8,
+  "skills": [
+   "Paie",
+   "Excel",
+   "Fiscalité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv112",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 8,
+  "skills": [
+   "React",
+   "TypeScript"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv113",
+  "profession": "web-developer",
+  "city": "Bizerte",
+  "years": 0,
+  "skills": [
+   "PostgreSQL",
+   "React",
+   "TypeScript"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv114",
+  "profession": "graphic-designer",
+  "city": "Hammamet",
+  "years": 3,
+  "skills": [
+   "Figma",
+   "Branding",
+   "UI design",
+   "Photoshop",
+   "Illustrator"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv115",
+  "profession": "graphic-designer",
+  "city": "Sfax",
+  "years": 2,
+  "skills": [
+   "Branding",
+   "UI design",
+   "Figma",
+   "Illustrator",
+   "Photoshop"
+  ],
+  "degree": "Licence en design graphique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv116",
+  "profession": "accountant",
+  "city": "Sousse",
+  "years": 0,
+  "skills": [
+   "Comptabilité",
+   "Paie",
+   "Fiscalité",
+   "Sage"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)"
+  ]
+ },
+ {
+  "id": "cv117",
+  "profession": "web-developer",
+  "city": "Sousse",
+  "years": 0,
+  "skills": [
+   "Node.js",
+   "TypeScript",
+   "PostgreSQL",
+   "Next.js"
+  ],
+  "degree": "Licence en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv118",
+  "profession": "accountant",
+  "city": "Hammamet",
+  "years": 0,
+  "skills": [
+   "Paie",
+   "Fiscalité",
+   "Sage",
+   "Comptabilité",
+   "Excel"
+  ],
+  "degree": "Licence en comptabilité",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ },
+ {
+  "id": "cv119",
+  "profession": "web-developer",
+  "city": "Sfax",
+  "years": 3,
+  "skills": [
+   "Next.js",
+   "Node.js",
+   "PostgreSQL"
+  ],
+  "degree": "Diplôme d'ingénieur en informatique",
+  "languages": [
+   "Français (courant)",
+   "Arabe (langue maternelle)",
+   "Anglais (B2)"
+  ]
+ }
+]

@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { requireEmployerCompanyPage } from "@/lib/authz/pages";
 import {
   getCandidateReferentials, searchCandidates,
 } from "@/modules/employer/candidates/service";
 import { EDUCATION_LABELS } from "@/modules/employer/jobs/constants";
+import { SkillMultiSelect } from "@/components/skill-multi-select";
 
 const field =
   "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
@@ -24,6 +26,8 @@ export default async function CandidatesPage({ searchParams }: {
       minYears: years != null && Number.isFinite(years) ? years : undefined,
     }),
   ]);
+
+  const hasFilters = Boolean(sp.professionId || sp.placeId || sp.years || skillIds.length > 0);
 
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-6">
@@ -49,27 +53,26 @@ export default async function CandidatesPage({ searchParams }: {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {skills.map((s) => (
-            <label
-              key={s.id}
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm"
-            >
-              <input
-                type="checkbox"
-                name="skill"
-                value={s.id}
-                defaultChecked={skillIds.includes(s.id)}
-                className="accent-brand"
-              />
-              {s.name}
-            </label>
-          ))}
-        </div>
+        <SkillMultiSelect
+          options={skills}
+          name="skill"
+          defaultSelected={skillIds}
+          label="Compétences"
+        />
 
-        <button className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover sm:self-start">
-          Rechercher
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <button className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover">
+            Rechercher
+          </button>
+          {hasFilters && (
+            <Link
+              href="/employer/candidates"
+              className="text-sm text-muted hover:text-brand hover:underline"
+            >
+              Réinitialiser les filtres
+            </Link>
+          )}
+        </div>
       </form>
 
       <p className="text-sm text-muted">{candidates.length} candidat(s)</p>

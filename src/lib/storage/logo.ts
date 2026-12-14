@@ -34,3 +34,4 @@ export const logoUrl = (key?: string | null) => (key ? `/uploads/logos/${key}` :
 export async function deleteLogo(key: string) {
   await unlink(path.join(DIR, path.basename(key))).catch(() => {});
 }
+export const bannerUrl = logoUrl; // même dossier /uploads/logos

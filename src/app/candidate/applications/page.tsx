@@ -5,10 +5,12 @@ import { withdrawApplicationAction } from "./actions";
 
 const STATUS_LABELS = {
   PENDING: { text: "Pending", className: "bg-page text-muted" },
-  REVIEWED: { text: "Reviewed", className: "bg-sky-50 text-sky-700" },
+  REVIEWING: { text: "Reviewing", className: "bg-sky-50 text-sky-700" },
   SHORTLISTED: { text: "Shortlisted", className: "bg-accent-soft text-amber-800" },
+  INTERVIEW: { text: "Interview", className: "bg-violet-50 text-violet-700" },
   REJECTED: { text: "Rejected", className: "bg-red-50 text-red-700" },
   ACCEPTED: { text: "Accepted", className: "bg-brand-soft text-brand" },
+  WITHDRAWN: { text: "Withdrawn", className: "bg-page text-muted" },
 } as const;
 
 export default async function ApplicationsPage() {
@@ -23,7 +25,7 @@ export default async function ApplicationsPage() {
 
   const applications = await prisma.application.findMany({
     where: { candidateId: profile.id },
-    include: { job: { include: { company: true } } },
+    include: { job: { include: { company: { include: { place: true } } } } },
     orderBy: { createdAt: "desc" },
   });
 
@@ -63,7 +65,11 @@ export default async function ApplicationsPage() {
                     <p className="truncate font-medium">{app.job.title}</p>
                     <p className="truncate text-sm text-muted">
                       {app.job.company.name}
-                      {app.job.location ? `, ${app.job.location}` : ""}
+                      {app.job.company.place?.name
+                        ? `, ${app.job.company.place.name}`
+                        : app.job.company.location
+                          ? `, ${app.job.company.location}`
+                          : ""}
                     </p>
                   </div>
                   <span

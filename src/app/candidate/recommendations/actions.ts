@@ -19,7 +19,7 @@ export async function refreshRecommendationsAction(): Promise<void> {
   const skillNames = profile.skills.map((cs) => cs.skill.name);
 
   const jobs = await prisma.job.findMany({
-    where: { status: "OPEN" },
+    where: { status: "PUBLISHED" },
     select: { id: true, title: true, description: true },
   });
 

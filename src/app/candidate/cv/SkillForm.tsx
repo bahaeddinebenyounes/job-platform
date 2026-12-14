@@ -19,32 +19,37 @@ export default function SkillForm() {
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 sm:flex-row">
+        <label htmlFor="candidate-skill-name" className="sr-only">Ajouter une compétence</label>
         <input
+          id="candidate-skill-name"
           name="name"
           type="text"
-          placeholder="Skill (e.g. React)"
-          className="w-full flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+          placeholder="Compétence (ex. React)"
+          required
+          className="min-h-11 w-full flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
         />
+        <label htmlFor="candidate-skill-level" className="sr-only">Niveau de compétence</label>
         <select
+          id="candidate-skill-level"
           name="level"
           defaultValue="2"
-          className="rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+          className="min-h-11 rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
         >
-          <option value="1">Beginner</option>
-          <option value="2">Intermediate</option>
-          <option value="3">Advanced</option>
+          <option value="1">Débutant</option>
+          <option value="2">Intermédiaire</option>
+          <option value="3">Avancé</option>
           <option value="4">Expert</option>
         </select>
       </div>
 
-      {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+      {state.error && <p role="alert" className="text-sm text-red-600">{state.error}</p>}
 
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover disabled:opacity-50 sm:self-start"
+        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-hover focus-visible:outline disabled:opacity-50 sm:self-start"
       >
-        {pending ? "Adding..." : "Add skill"}
+        {pending ? "Ajout…" : "Ajouter la compétence"}
       </button>
     </form>
   );

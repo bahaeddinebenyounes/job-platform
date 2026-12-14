@@ -55,6 +55,9 @@ export default function LoginPage() {
           Register
         </Link>
       </p>
+      <Link href="/companies" className="text-sm underline">
+        Découvrir les entreprises
+      </Link>
     </main>
   );
 }

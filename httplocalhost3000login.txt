@@ -6,3 +6,16 @@ employer@test.local
 http://localhost:3000/employer/candidates
 
 /employer/company/new
+
+
+$env:ML_TOKEN = "un-secret-long"
+python -m uvicorn ml.api:app --port 8000
+
+
+python -m ml.eval_cv
+python -m ml.eval_cv --shuffle
+python -m ml.sanity_tests
+
+Modèle LightGBM	ml/ranker.txt (créé par train.py)	Calcule le score de chaque paire CV/offre
+
+Modèle de langue e5	téléchargé par sentence-transformers	Mesure la ressemblance entre le texte du CV et celui de l'offre

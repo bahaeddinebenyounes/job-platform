@@ -114,11 +114,17 @@ export default async function JobsPage({ searchParams }: {
                 >
                   Modifier
                 </Link>
-                <Link
+                                <Link
                   href={`/employer/jobs/${j.id}/applications`}
                   className="text-sm font-medium text-brand transition hover:text-brand-hover"
                 >
                   Candidatures
+                </Link>
+                <Link
+                  href={`/employer/jobs/${j.id}/matches`}
+                  className="text-sm font-medium text-brand transition hover:text-brand-hover"
+                >
+                  Recommandations
                 </Link>
                 {j.status === "PUBLISHED"
                   ? <ActionButton jobId={j.id} intent="unpublish" label="Dépublier" />

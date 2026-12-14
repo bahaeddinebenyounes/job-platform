@@ -42,7 +42,7 @@ export async function applyToJobAction(
     select: { status: true },
   });
   if (!job) return { error: "Job not found" };
-  if (job.status !== "OPEN") return { error: "This job is no longer open" };
+  if (job.status !== "PUBLISHED") return { error: "This job is no longer open" };
 
   const existing = await prisma.application.findUnique({
     where: {

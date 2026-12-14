@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CheckCircle2, Circle, MapPin } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import ScoreRing from "@/components/ScoreRing";
+import { recommendJobs } from "@/modules/matching/jobs-service";
 
 type Props = { userId: string; name: string };
 
@@ -23,23 +24,13 @@ export default async function CandidateHome({ userId, name }: Props) {
     return <main className="p-6">Profile not found.</main>;
   }
 
-  const [pendingCount, topMatches] = await Promise.all([
+  const [pendingCount, recommendations] = await Promise.all([
     prisma.application.count({
       where: { candidateId: profile.id, status: "PENDING" },
     }),
-    prisma.aIMatch.findMany({
-      where: {
-        candidateId: profile.id,
-        job: {
-            status: "PUBLISHED",
-          applications: { none: { candidateId: profile.id } },
-        },
-      },
-      include: { job: { include: { company: true, place: true } } },
-      orderBy: { score: "desc" },
-      take: 4,
-    }),
+    recommendJobs(userId, 4),
   ]);
+  const topMatches = recommendations.profileMissing ? [] : recommendations.ranked;
 
   const steps = [
     { label: "Add a headline", done: !!profile.headline, href: "/candidate/profile" },
@@ -107,8 +98,8 @@ export default async function CandidateHome({ userId, name }: Props) {
           {topMatches.length === 0 ? (
             <div className="flex flex-col items-start gap-3 py-6">
               <p className="max-w-sm text-sm text-muted">
-                No matches yet. Add skills to your CV, then refresh your
-                matches.
+                No recommendations yet. Complete your matching profile to improve
+                your suggestions.
               </p>
               <Link
                 href="/candidate/recommendations"
@@ -119,18 +110,18 @@ export default async function CandidateHome({ userId, name }: Props) {
             </div>
           ) : (
             <ul className="divide-y divide-line">
-              {topMatches.map((match) => (
-                <li key={match.id} className="flex items-center gap-4 py-4">
-                  <ScoreRing value={match.score} />
+              {topMatches.map(({ job, match }) => (
+                <li key={job.id} className="flex items-center gap-4 py-4">
+                  <ScoreRing value={match.score / 100} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{match.job.title}</p>
+                    <p className="truncate font-medium">{job.title}</p>
                     <p className="truncate text-sm text-muted">
-                      {match.job.company.name}
+                      {job.company.name}
                     </p>
-                    {match.job.place && (
+                    {job.place && (
   <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
     <MapPin size={12} />
-    {match.job.place.name}, {match.job.place.governorate}
+    {job.place.name}
   </p>
 )}
                   </div>
