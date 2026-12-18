@@ -1,35 +1,100 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
+  /* Brand */
   --color-brand: #0e6b5c;
   --color-brand-hover: #0a5448;
   --color-brand-soft: #e3f1ee;
+  --color-brand-ink: #063b33;
+
+  /* Accent */
   --color-accent: #f2a93b;
+  --color-accent-hover: #d98f1f;
   --color-accent-soft: #fdf1dc;
+
+  /* Neutrals */
   --color-page: #f2f5f4;
   --color-surface: #ffffff;
+  --color-surface-2: #f7faf9;
   --color-line: #dde5e2;
+  --color-line-strong: #c7d3cf;
   --color-ink: #1b2b34;
   --color-muted: #5f7179;
+
+  /* Semantic */
+  --color-success: #0f7a5a;
+  --color-success-soft: #dff5ec;
+  --color-warning: #b26a00;
+  --color-warning-soft: #fdf1dc;
+  --color-danger: #b42318;
+  --color-danger-soft: #fee4e2;
+  --color-info: #175cd3;
+  --color-info-soft: #dbeafe;
+  --color-violet: #6941c6;
+  --color-violet-soft: #ede9fe;
+
+  /* Elevation */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-pop: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Dark mode ---------- */
+@layer base {
+  .dark {
+    --color-brand: #2fb59f;
+    --color-brand-hover: #45c9b2;
+    --color-brand-soft: #0d332d;
+    --color-brand-ink: #b9f2e6;
+
+    --color-accent: #f6b855;
+    --color-accent-hover: #ffc76b;
+    --color-accent-soft: #3a2a0c;
+
+    --color-page: #0a1114;
+    --color-surface: #111a1e;
+    --color-surface-2: #162228;
+    --color-line: #233138;
+    --color-line-strong: #2e4049;
+    --color-ink: #e6eff1;
+    --color-muted: #93a6ad;
+
+    --color-success: #3ddc97;
+    --color-success-soft: #0d2f24;
+    --color-warning: #f6b855;
+    --color-warning-soft: #3a2a0c;
+    --color-danger: #ff6b5e;
+    --color-danger-soft: #3a1512;
+    --color-info: #6aa9ff;
+    --color-info-soft: #0f2547;
+    --color-violet: #b39dff;
+    --color-violet-soft: #221a44;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-pop: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
 }
 
 @layer base {
   body {
-    @apply bg-page font-sans text-ink antialiased;
+    @apply bg-page font-sans text-ink antialiased transition-colors;
   }
-  h1,
-  h2,
-  h3 {
+  h1, h2, h3 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-brand-soft);
+    color: var(--color-brand-ink);
   }
 }

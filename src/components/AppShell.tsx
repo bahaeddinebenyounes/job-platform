@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { auth, signOut } from "@/auth";
+import { prisma } from "@/lib/prisma";
 import NavLinks, { type NavItem } from "./NavLinks";
 
 const CANDIDATE_NAV: NavItem[] = [
@@ -8,7 +9,7 @@ const CANDIDATE_NAV: NavItem[] = [
   { href: "/candidate/profile", label: "Profile", icon: "profile" },
   { href: "/candidate/cv", label: "CV", icon: "cv" },
   { href: "/candidate/applications", label: "Applications", icon: "applications" },
-  { href: "/candidate/recommendations", label: "Matches", icon: "recommendations" },
+  { href: "/candidate/matches", label: "Offres", icon: "recommendations" },
   { href: "/companies", label: "Entreprises", icon: "company" },
 ];
 
@@ -52,8 +53,13 @@ export default async function AppShell({
   const session = await auth();
   if (!session?.user) return <>{children}</>;
 
-  const items =
-    session.user.role === "CANDIDATE" ? CANDIDATE_NAV : EMPLOYER_NAV;
+  let items = EMPLOYER_NAV;
+  if (session.user.role === "CANDIDATE") {
+    const unread = await prisma.applicationStatusEvent.count({
+      where: { seenAt: null, application: { candidate: { userId: session.user.id } } },
+    });
+    items = CANDIDATE_NAV.map((i) => (i.icon === "applications" ? { ...i, badge: unread } : i));
+  }
 
   async function logout() {
     "use server";

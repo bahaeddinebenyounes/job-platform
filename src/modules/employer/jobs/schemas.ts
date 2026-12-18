@@ -14,7 +14,7 @@ export const jobSchema = z
   .object({
     title: z.string().trim().min(3, "Au moins 3 caractères").max(120),
     description: z.string().trim().min(30, "Au moins 30 caractères").max(10000),
-    professionId: optText(50),
+    professionName: optText(80),
     experienceMinYears: optInt,
     educationLevel: optEnum(EDUCATION_LEVELS),
     contractType: z.enum(CONTRACT_TYPES),
@@ -25,7 +25,7 @@ export const jobSchema = z
     deadline: optText(10)
       .transform((v) => (v ? new Date(`${v}T23:59:59`) : undefined))
       .refine((d) => !d || !Number.isNaN(d.getTime()), "Date invalide"),
-    skillIds: z.array(z.string().min(1)).max(30).default([]),
+    skillNames: z.array(z.string().trim().min(1).max(50)).max(30).default([]),
   })
   .refine((d) => d.salaryMin == null || d.salaryMax == null || d.salaryMax >= d.salaryMin, {
     message: "Le salaire max doit être supérieur ou égal au min",
@@ -36,4 +36,4 @@ export type JobInput = z.infer<typeof jobSchema>;
 
 // FormData -> objet (les cases à cocher multiples exigent getAll)
 export const parseJobForm = (fd: FormData) =>
-  jobSchema.safeParse({ ...Object.fromEntries(fd), skillIds: fd.getAll("skillIds") });
+  jobSchema.safeParse({ ...Object.fromEntries(fd), skillNames: fd.getAll("skillNames") });

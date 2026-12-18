@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { AppError } from "@/lib/errors";
+import { publicUrl, remove, upload } from "./supabase";
 
-const DIR = path.join(process.cwd(), "public", "uploads", "posts");
 const MAX_BYTES = 3 * 1024 * 1024;
 export const MAX_IMAGES = 4;
 
@@ -25,8 +24,7 @@ export async function savePostImages(files: File[]): Promise<string[]> {
       const ext = detectExt(buf);
       if (!ext) throw new AppError(400, "IMG_TYPE", "Formats acceptés : PNG, JPG, WEBP");
       const key = `${randomUUID()}.${ext}`;
-      await mkdir(DIR, { recursive: true });
-      await writeFile(path.join(DIR, key), buf);
+      await upload("images", `posts/${key}`, buf, ext === "jpg" ? "image/jpeg" : `image/${ext}`);
       keys.push(key);
     }
   } catch (e) {
@@ -36,8 +34,8 @@ export async function savePostImages(files: File[]): Promise<string[]> {
   return keys;
 }
 
-export const postImageUrl = (key: string) => `/uploads/posts/${key}`;
+export const postImageUrl = (key: string) => publicUrl(`posts/${key}`);
 
 export async function deletePostImages(keys: string[]) {
-  await Promise.all(keys.map((k) => unlink(path.join(DIR, path.basename(k))).catch(() => {})));
+  await remove("images", keys.map((k) => `posts/${path.basename(k)}`)).catch(console.error);
 }

@@ -1,9 +1,8 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { AppError } from "@/lib/errors";
+import { publicUrl, remove, upload } from "./supabase";
 
-const DIR = path.join(process.cwd(), "public", "uploads", "logos");
 const MAX_BYTES = 2 * 1024 * 1024;
 
 // On vérifie le contenu réel du fichier, pas seulement son extension.
@@ -24,14 +23,13 @@ export async function saveLogo(file: File | null): Promise<string | null> {
   if (!ext) throw new AppError(400, "LOGO_TYPE", "Format accepté : PNG, JPG ou WEBP");
 
   const key = `${randomUUID()}.${ext}`; // nom généré, jamais celui de l'utilisateur
-  await mkdir(DIR, { recursive: true });
-  await writeFile(path.join(DIR, key), buf);
+  await upload("images", `logos/${key}`, buf, ext === "jpg" ? "image/jpeg" : `image/${ext}`);
   return key;
 }
 
-export const logoUrl = (key?: string | null) => (key ? `/uploads/logos/${key}` : null);
+export const logoUrl = (key?: string | null) => (key ? publicUrl(`logos/${key}`) : null);
 
 export async function deleteLogo(key: string) {
-  await unlink(path.join(DIR, path.basename(key))).catch(() => {});
+  await remove("images", [`logos/${path.basename(key)}`]).catch(console.error);
 }
 export const bannerUrl = logoUrl; // même dossier /uploads/logos

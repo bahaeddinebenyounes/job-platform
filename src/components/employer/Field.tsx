@@ -11,4 +11,4 @@ export function Field({ label, error, children }: { label: string; error?: strin
 }
 
 export const inputClass =
-  "w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none";
+  "w-full rounded-md border border-line bg-surface text-ink px-3 py-2 text-sm focus:border-brand focus:outline-none";

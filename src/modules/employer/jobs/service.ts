@@ -2,18 +2,17 @@ import type { JobStatus } from "@/generated/prisma/client";
 import { AppError, notFound } from "@/lib/errors";
 import { jobRepository as repo } from "./repository";
 import type { JobInput } from "./schemas";
+import type { JobData } from "./repository";
+import { resolveOrCreateSkills, resolveProfessionName } from "./referentials";
 
-async function validateRefs(d: JobInput) {
+// Transforme le texte saisi (métier, compétences) en identifiants, en créant ce qui manque.
+async function toJobData({ professionName, skillNames, ...d }: JobInput): Promise<JobData> {
   if (d.placeId && !(await repo.placeExists(d.placeId)))
     throw new AppError(400, "INVALID_PLACE", "Localisation invalide");
-  if (d.professionId && !(await repo.professionExists(d.professionId)))
-    throw new AppError(400, "INVALID_PROFESSION", "Métier invalide");
-  const ids = [...new Set(d.skillIds)];
-  if (ids.length && (await repo.countSkills(ids)) !== ids.length)
-    throw new AppError(400, "INVALID_SKILL", "Compétence invalide");
+  const professionId = professionName
+    ? ((await resolveProfessionName(professionName)) ?? undefined) : undefined;
+  return { ...d, professionId, skillIds: await resolveOrCreateSkills(skillNames) };
 }
-
-const dedupe = (d: JobInput): JobInput => ({ ...d, skillIds: [...new Set(d.skillIds)] });
 
 export const listJobs = (companyId: string, f: { q?: string; status?: JobStatus }) =>
   repo.list(companyId, f);
@@ -26,13 +25,12 @@ export async function getJob(companyId: string, id: string) {
 }
 
 export async function createJob(companyId: string, input: JobInput) {
-  await validateRefs(input);
-  return repo.create(companyId, dedupe(input));
+  return repo.create(companyId, await toJobData(input));
 }
 
 export async function updateJob(companyId: string, id: string, input: JobInput) {
-  await validateRefs(input);
-  const job = await repo.update(companyId, id, dedupe(input));
+  await getJob(companyId, id); // vérifier l'accès avant de créer métier/compétences
+  const job = await repo.update(companyId, id, await toJobData(input));
   if (!job) throw notFound();
   return job;
 }

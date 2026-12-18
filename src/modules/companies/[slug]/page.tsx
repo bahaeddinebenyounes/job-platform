@@ -8,6 +8,8 @@ import { toggleFollowAction, toggleLikeAction } from "@/modules/companies/action
 import { toEmbedUrl } from "@/modules/employer/posts/schemas";
 import { HIRING_LABELS } from "@/modules/employer/company/constants";
 import { CONTRACT_LABELS, WORK_MODE_LABELS } from "@/modules/employer/jobs/constants";
+import { DeletePostButton } from "@/components/companies/DeletePostButton";
+import { Pencil } from "lucide-react";
 
 const BADGE = {
   ACTIVELY_HIRING: "bg-brand-soft text-brand",
@@ -102,9 +104,22 @@ export default async function CompanyProfile({ params, searchParams }: {
               const liked = Array.isArray(p.likes) && p.likes.length > 0;
               return (
                 <article key={p.id} className={`${card} flex flex-col gap-3`}>
-                  <p className="text-xs text-muted">
-                    {p.type === "PROJECT" ? "Réalisation" : "Actualité"} · {p.createdAt.toLocaleDateString("fr-FR")}
-                  </p>
+                                    <div className="flex items-center justify-between gap-2">
+                    <p className="text-xs text-muted">
+                      {p.type === "PROJECT" ? "Réalisation" : "Actualité"} · {p.createdAt.toLocaleDateString("fr-FR")}
+                    </p>
+                                        {c.isOwner && (
+                      <div className="flex items-center gap-1">
+                        <Link
+                          href={`/employer/posts/${p.id}/edit`}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-brand transition hover:bg-brand-soft"
+                        >
+                          <Pencil size={14} /> Modifier
+                        </Link>
+                        <DeletePostButton postId={p.id} />
+                      </div>
+                    )}pack
+                  </div>
                   <h3 className="font-semibold">{p.title}</h3>
                   <p className="whitespace-pre-line text-sm">{p.content}</p>
                   {p.imageKeys.length > 0 && (

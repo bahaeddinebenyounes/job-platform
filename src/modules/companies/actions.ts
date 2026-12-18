@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/session";
-
+import { requireCompany } from "@/lib/authz/employer";
+import { deletePost } from "@/modules/employer/posts/service";
 // userId vient de la session, jamais du formulaire.
 export async function toggleFollowAction(fd: FormData) {
   const user = await requireUser();
@@ -31,4 +32,12 @@ export async function toggleLikeAction(fd: FormData) {
     await prisma.postLike.create({ data: { userId: user.id, postId } });
   }
   revalidatePath(`/companies/${slug}`);
+}
+export async function deleteOwnPostAction(fd: FormData) {
+  const { companyId } = await requireCompany();
+  await deletePost(companyId, String(fd.get("postId") ?? ""));
+  const company = await prisma.company.findUnique({ where: { id: companyId }, select: { slug: true } });
+  if (company?.slug) revalidatePath(`/companies/${company.slug}`);
+  revalidatePath("/employer/posts");
+  revalidatePath("/employer/company");
 }

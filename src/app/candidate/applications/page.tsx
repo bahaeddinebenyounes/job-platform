@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { withdrawApplicationAction } from "./actions";
+import { MarkSeen, NewTag } from "./seen";
 
 const STATUS_LABELS = {
   PENDING: { text: "Pending", className: "bg-page text-muted" },
@@ -12,6 +13,12 @@ const STATUS_LABELS = {
   ACCEPTED: { text: "Accepted", className: "bg-brand-soft text-brand" },
   WITHDRAWN: { text: "Withdrawn", className: "bg-page text-muted" },
 } as const;
+
+const formatDate = (d: Date, withTime = false) =>
+  d.toLocaleString("en-US", {
+    timeZone: "Africa/Tunis", month: "short", day: "numeric", year: "numeric",
+    ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
+  });
 
 export default async function ApplicationsPage() {
   const session = await auth();
@@ -25,7 +32,10 @@ export default async function ApplicationsPage() {
 
   const applications = await prisma.application.findMany({
     where: { candidateId: profile.id },
-    include: { job: { include: { company: { include: { place: true } } } } },
+    include: {
+      job: { include: { company: { include: { place: true } } } },
+      events: { orderBy: { createdAt: "desc" } },
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -37,6 +47,8 @@ export default async function ApplicationsPage() {
           Follow where each application stands.
         </p>
       </div>
+
+      <MarkSeen unread={applications.some((a) => a.events.some((ev) => !ev.seenAt))} />
 
       {applications.length === 0 && (
         <div className="rounded-2xl border border-dashed border-line bg-surface p-8 text-center">
@@ -78,6 +90,27 @@ export default async function ApplicationsPage() {
                     {status.text}
                   </span>
                 </div>
+
+                {app.events.length > 0 && (
+                  <ol className="mt-3 flex flex-col gap-2 border-l border-line pl-3 text-sm">
+                    {app.events.map((ev) => (
+                      <li key={ev.id}>
+                        <p className="font-medium">
+                          {STATUS_LABELS[ev.toStatus].text}
+                          <span className="ml-2 text-xs font-normal text-muted">{formatDate(ev.createdAt)}</span>
+                          <NewTag unread={!ev.seenAt} />
+                        </p>
+                        {ev.messageToCandidate && <p className="whitespace-pre-line">{ev.messageToCandidate}</p>}
+                        {ev.interviewAt && <p>Interview: {formatDate(ev.interviewAt, true)} (Tunis time)</p>}
+                        {ev.meetingUrl && app.status === "INTERVIEW" && (
+                          <a href={ev.meetingUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-brand underline">
+                            Join the meeting
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                )}
 
                 <div className="mt-2 flex items-center justify-between text-xs text-muted">
                   <span>

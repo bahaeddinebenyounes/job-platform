@@ -21,9 +21,7 @@ export async function recommendJobs(userId: string, limit = 20) {
     return { profileMissing: true as const, profileEmpty: false as const, engine: "none", ranked: [] };
   }
 
-  const mySkills = me.skills
-    .map((s) => s.skill.name)
-    .filter((name) => Object.prototype.hasOwnProperty.call(SKILLS, name));
+const mySkills = me.skills.map((s) => s.skill.name);
   const cvText =
     me.cvs[0]?.parsedText ??
     [me.headline, me.bio, mySkills.join(", ")].filter(Boolean).join(". ");

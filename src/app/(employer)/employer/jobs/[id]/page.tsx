@@ -21,11 +21,11 @@ export default async function EditJobPage({ params }: { params: Promise<{ id: st
       <JobForm
         defaults={{
           id: job.id, title: job.title, description: job.description,
-          professionId: job.professionId, experienceMinYears: job.experienceMinYears,
+          professionName: job.profession?.nameFr, experienceMinYears: job.experienceMinYears,
           educationLevel: job.educationLevel, contractType: job.contractType,
           workMode: job.workMode, salaryMin: job.salaryMin, salaryMax: job.salaryMax,
           placeId: job.placeId, deadline: job.deadline?.toISOString().slice(0, 10),
-          skillIds: job.skills.map((s) => s.skillId),
+          skillNames: job.skills.map((s) => s.skill.name),
         }}
         places={places.map((p) => ({ id: p.id, name: `${p.name} (${p.governorate})` }))}
         professions={professions.map((p) => ({ id: p.id, name: p.nameFr }))}

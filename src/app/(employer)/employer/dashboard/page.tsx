@@ -1,19 +1,16 @@
 import Link from "next/link";
-import { CheckCircle2, Clock3 } from "lucide-react";
+import { CheckCircle2, Clock3, ArrowRight, Briefcase, Users } from "lucide-react";
 import { requireEmployerCompanyPage } from "@/lib/authz/pages";
 import { getDashboard } from "@/modules/employer/dashboard/service";
 import { APPLICATION_LABELS } from "@/modules/employer/applications/constants";
 import { HIRING_LABELS } from "@/modules/employer/company/constants";
 import { logoUrl } from "@/lib/storage/logo";
+import { btnPrimary, card, badge } from "@/components/ui/styles";
 
 function Stat({ label, value, href }: { label: string; value: number; href?: string }) {
   const body = (
-    <div
-      className={`rounded-2xl border border-line bg-surface p-4 ${
-        href ? "transition hover:border-brand" : ""
-      }`}
-    >
-      <p className="text-3xl font-semibold">{value}</p>
+    <div className={`${card} p-4 ${href ? "transition hover:border-brand" : ""}`}>
+      <p className="text-3xl font-semibold tracking-tight">{value}</p>
       <p className="text-sm text-muted">{label}</p>
     </div>
   );
@@ -38,26 +35,25 @@ export default async function DashboardPage() {
   const logo = logoUrl(d.company?.logoKey);
 
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-8 p-6">
-      <header className="flex items-center gap-4 rounded-2xl bg-brand p-6 text-white">
+    <div className="mx-auto flex max-w-5xl flex-col gap-8">
+      <header className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-brand to-brand-hover p-6 text-white shadow-sm">
         {logo && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={logo}
-            alt="Logo"
-            className="h-16 w-16 rounded-xl border-2 border-white/30 bg-white object-cover"
-          />
+          <img src={logo} alt="Logo"
+            className="h-16 w-16 rounded-2xl border-2 border-white/30 bg-white object-cover" />
         )}
         <div>
-          <h1 className="text-2xl font-semibold">{d.company?.name}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{d.company?.name}</h1>
           {d.company && (
-            <p className="text-sm text-white/80">{HIRING_LABELS[d.company.hiringStatus]}</p>
+            <p className="text-sm text-white/85">{HIRING_LABELS[d.company.hiringStatus]}</p>
           )}
         </div>
       </header>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Offres</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Briefcase size={18} className="text-muted" /> Offres
+        </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label="Publiées" value={d.jobs.published} href="/employer/jobs?status=PUBLISHED" />
           <Stat label="Brouillons" value={d.jobs.draft} href="/employer/jobs?status=DRAFT" />
@@ -67,7 +63,9 @@ export default async function DashboardPage() {
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Candidatures ({d.apps.total})</h2>
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          <Users size={18} className="text-muted" /> Candidatures ({d.apps.total})
+        </h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
           <Stat label="En attente" value={d.apps.pending} />
           <Stat label="Présélectionnés" value={d.apps.shortlisted} />
@@ -84,19 +82,16 @@ export default async function DashboardPage() {
             Aucune candidature pour le moment.
           </div>
         ) : (
-          <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+          <ul className={`${card} divide-y divide-line`}>
             {d.recent.map((a) => (
-              <li
-                key={a.id}
-                className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm"
-              >
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 p-4 text-sm">
                 <span>
                   <strong className="font-medium">{a.candidate.user.name}</strong>
                   <span className="text-muted"> · {a.job.title}</span>
                 </span>
                 <span className="flex items-center gap-3">
                   <span className="text-muted">{a.createdAt.toLocaleDateString("fr-FR")}</span>
-                  <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand">
+                  <span className={`${badge} bg-brand-soft text-brand`}>
                     {APPLICATION_LABELS[a.status]}
                   </span>
                   <Link
@@ -113,20 +108,13 @@ export default async function DashboardPage() {
       </section>
 
       <section className="grid gap-3 sm:grid-cols-2">
-        <Stat
-          label="Candidats visibles dans la recherche"
-          value={d.searchable}
-          href="/employer/candidates"
-        />
-        <Link
-          href="/employer/jobs/new"
-          className="flex items-center justify-center rounded-2xl bg-brand p-4 font-medium text-white transition hover:bg-brand-hover"
-        >
-          Publier une nouvelle offre
+        <Stat label="Candidats visibles dans la recherche" value={d.searchable} href="/employer/candidates" />
+        <Link href="/employer/jobs/new" className={`${btnPrimary} h-full justify-center rounded-2xl p-4`}>
+          Publier une nouvelle offre <ArrowRight size={16} />
         </Link>
       </section>
 
-      <section className="rounded-2xl border border-line bg-surface p-5">
+      <section className={`${card} p-5`}>
         <h2 className="mb-3 text-lg font-semibold">Avancement du module Employer</h2>
         <ul className="flex flex-col gap-2 text-sm">
           {FEATURES.map((f) => (
@@ -141,6 +129,6 @@ export default async function DashboardPage() {
           ))}
         </ul>
       </section>
-    </main>
+    </div>
   );
 }

@@ -31,6 +31,7 @@ export type NavItem = {
   href: string;
   label: string;
   icon: keyof typeof ICONS;
+  badge?: number;
 };
 
 type Props = { items: NavItem[]; variant: "sidebar" | "tabbar" };
@@ -57,6 +58,7 @@ export default function NavLinks({ items, variant }: Props) {
               >
                 <Icon size={20} strokeWidth={active ? 2.4 : 1.8} />
                 {item.label}
+                {!!item.badge && <span className="rounded-full bg-red-600 px-1.5 text-[10px] text-white">{item.badge}</span>}
               </Link>
             </li>
           );
@@ -82,6 +84,7 @@ export default function NavLinks({ items, variant }: Props) {
             >
               <Icon size={18} strokeWidth={active ? 2.4 : 1.8} />
               {item.label}
+                {!!item.badge && <span className="rounded-full bg-red-600 px-1.5 text-[10px] text-white">{item.badge}</span>}
             </Link>
           </li>
         );

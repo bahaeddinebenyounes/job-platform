@@ -72,7 +72,11 @@ export async function getPublicCompany(slug: string, viewerId?: string) {
     ? (await prisma.companyFollow.count({ where: { userId: viewerId, companyId: company.id } })) > 0
     : false;
 
-  return { ...company, following };
+    const isOwner = viewerId
+    ? (await prisma.employerProfile.count({ where: { userId: viewerId, companyId: company.id } })) > 0
+    : false;
+
+  return { ...company, following, isOwner };
 }
 
 export const listPlaces = () => prisma.place.findMany({ orderBy: { name: "asc" } });

@@ -97,8 +97,9 @@ model User {
   candidateProfile         CandidateProfile?
   employerProfile          EmployerProfile?
   applicationStatusChanges ApplicationStatusEvent[]
-    follows CompanyFollow[]
-  likes   PostLike[]
+  follows                  CompanyFollow[]
+  likes                    PostLike[]
+  passwordResetTokens      PasswordResetToken[]
 }
 
 model Place {
@@ -133,22 +134,22 @@ model Skill {
 }
 
 model CandidateProfile {
-  id                String            @id @default(cuid())
-  userId            String            @unique
-  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id                String              @id @default(cuid())
+  userId            String              @unique
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
   phone             String?
   location          String?
   headline          String?
-  bio               String?           @db.Text
+  bio               String?             @db.Text
   professionId      String?
-  profession        Profession?       @relation(fields: [professionId], references: [id])
+  profession        Profession?         @relation(fields: [professionId], references: [id])
   placeId           String?
-  place             Place?            @relation(fields: [placeId], references: [id])
+  place             Place?              @relation(fields: [placeId], references: [id])
   yearsExperience   Int?
   educationLevel    EducationLevel?
-  profileVisibility ProfileVisibility @default(APPLICANTS_ONLY)
-  createdAt         DateTime          @default(now())
-  updatedAt         DateTime          @updatedAt
+  profileVisibility ProfileVisibility   @default(APPLICANTS_ONLY)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
   cvs               CV[]
   skills            CandidateSkill[]
   experiences       Experience[]
@@ -160,17 +161,28 @@ model CandidateProfile {
   @@index([profileVisibility, professionId, placeId])
 }
 
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
 model CV {
-  id           String           @id @default(cuid())
-  candidateId  String
-  candidate    CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
-  fileName     String
-  fileUrl      String
-  parsedText   String?          @db.Text
-  extractedFields String[]       @default([])
-  isActive     Boolean          @default(true)
-  uploadedAt   DateTime         @default(now())
-  applications Application[]
+  id              String           @id @default(cuid())
+  candidateId     String
+  candidate       CandidateProfile @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  fileName        String
+  fileUrl         String
+  parsedText      String?          @db.Text
+  extractedFields String[]         @default([])
+  isActive        Boolean          @default(true)
+  uploadedAt      DateTime         @default(now())
+  applications    Application[]
 
   @@index([candidateId])
 }
@@ -261,9 +273,9 @@ model Company {
   posts                 CompanyPost[]
   createdAt             DateTime          @default(now())
   updatedAt             DateTime          @updatedAt
-    bannerKey String?
-  tagline   String?
-  followers CompanyFollow[]
+  bannerKey             String?
+  tagline               String?
+  followers             CompanyFollow[]
 }
 
 model Job {
@@ -347,7 +359,8 @@ model ApplicationStatusEvent {
   messageToCandidate String?
   interviewAt        DateTime?
   createdAt          DateTime          @default(now())
-
+  meetingUrl         String?
+  seenAt             DateTime?
   @@index([applicationId, createdAt])
 }
 
@@ -369,20 +382,22 @@ enum PostType {
 }
 
 model CompanyPost {
-  id          String   @id @default(cuid())
+  id          String     @id @default(cuid())
   companyId   String
-  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  type        PostType @default(PROJECT)
+  company     Company    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  type        PostType   @default(PROJECT)
   title       String
-  content     String   @db.Text
+  content     String     @db.Text
   imageKeys   String[]
   videoUrl    String?
-  isPublished Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  likes PostLike[]
+  isPublished Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  likes       PostLike[]
+
   @@index([companyId, createdAt])
 }
+
 model CompanyFollow {
   userId    String
   companyId String

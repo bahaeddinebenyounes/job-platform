@@ -64,6 +64,16 @@ export async function applyToJobAction(
   return { success: true };
 }
 
+export async function markUpdatesSeenAction(): Promise<void> {
+  const candidateId = await getCandidateId();
+  if (!candidateId) return;
+  await prisma.applicationStatusEvent.updateMany({
+    where: { seenAt: null, application: { candidateId } },
+    data: { seenAt: new Date() },
+  });
+  revalidatePath("/", "layout"); // met à jour le badge
+}
+
 export async function withdrawApplicationAction(
   formData: FormData
 ): Promise<void> {

@@ -33,6 +33,7 @@ export const applicationRepository = {
     userId: string,
     message?: string,
     interviewAt?: Date,
+    meetingUrl?: string,
   ) =>
     prisma.$transaction(async (tx) => {
       // La condition status: from évite deux changements simultanés contradictoires.
@@ -44,7 +45,7 @@ export const applicationRepository = {
       await tx.applicationStatusEvent.create({
         data: {
           applicationId: id, fromStatus: from, toStatus: to,
-          changedById: userId, messageToCandidate: message, interviewAt,
+          changedById: userId, messageToCandidate: message, interviewAt, meetingUrl,
         },
       });
       return true;

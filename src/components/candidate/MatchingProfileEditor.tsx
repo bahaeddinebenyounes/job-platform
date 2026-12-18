@@ -23,7 +23,10 @@ type Props = {
 
 const initialState: ProfileSaveState = {};
 const controlClass = "min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
-
+function placeLabel(places: Props["places"], placeId: string) {
+  const place = places.find((p) => p.id === placeId);
+  return place ? `${place.name} (${place.governorate})` : "";
+}
 export default function MatchingProfileEditor(props: Props) {
   const [state, action, pending] = useActionState(saveMatchingProfileAction, initialState);
   const [editedFields, setEditedFields] = useState<Set<string>>(new Set());
@@ -90,22 +93,24 @@ export default function MatchingProfileEditor(props: Props) {
           </datalist>
         </label>
 
-        <label htmlFor="candidate-place" className="flex flex-col gap-1 text-sm">
+                <label htmlFor="candidate-place" className="flex flex-col gap-1 text-sm">
           <span>Ville{sourceBadge("place")}</span>
-          <select
+          <input
             id="candidate-place"
-            name="placeId"
-            defaultValue={props.placeId}
+            name="placeName"
+            list="matching-places"
+            maxLength={80}
+            autoComplete="off"
+            placeholder="Tapez votre ville"
+            defaultValue={placeLabel(props.places, props.placeId)}
             onChange={() => markEdited("place")}
             className={controlClass}
-          >
-            <option value="">Choisir une ville</option>
+          />
+          <datalist id="matching-places">
             {props.places.map((place) => (
-              <option key={place.id} value={place.id}>
-                {place.name} ({place.governorate})
-              </option>
+              <option key={place.id} value={`${place.name} (${place.governorate})`} />
             ))}
-          </select>
+          </datalist>
         </label>
 
         <label htmlFor="candidate-education-level" className="flex flex-col gap-1 text-sm">
@@ -160,8 +165,8 @@ export default function MatchingProfileEditor(props: Props) {
         </label>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 p-3 shadow-lg backdrop-blur sm:p-4">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
+            <div className="sticky bottom-16 z-20 rounded-2xl border border-line bg-surface/95 p-3 shadow-lg backdrop-blur sm:p-4 lg:bottom-4">
+        <div className="flex items-center justify-between gap-3">
           <p
             role={state.ok ? "status" : state.message ? "alert" : "status"}
             aria-live="polite"

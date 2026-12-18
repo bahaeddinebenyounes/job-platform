@@ -10,6 +10,7 @@ import { deleteLogo, saveLogo } from "@/lib/storage/logo";
 import type { FormState } from "./types";
 
 const schema = z.object({
+  name: z.string().trim().min(2, "Nom de l'entreprise requis").max(100),
   tagline: z.string().trim().max(120).optional().transform((v) => v || null),
   description: z.string().trim().max(2000).optional().transform((v) => v || null),
 });

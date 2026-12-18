@@ -14,7 +14,7 @@ export const proxy = auth((req) => {
 
   // Logged-in users don't need the login and register pages
   if (user && (pathname === "/login" || pathname === "/register")) {
-    return Response.redirect(new URL("/", req.nextUrl));
+    return Response.redirect(new URL("/home", req.nextUrl));
   }
 
   for (const [prefix, role] of Object.entries(roleRoutes)) {
@@ -23,7 +23,7 @@ export const proxy = auth((req) => {
         return Response.redirect(new URL("/login", req.nextUrl));
       }
       if (user.role !== role) {
-        return Response.redirect(new URL("/", req.nextUrl));
+        return Response.redirect(new URL("/home", req.nextUrl));
       }
     }
   }

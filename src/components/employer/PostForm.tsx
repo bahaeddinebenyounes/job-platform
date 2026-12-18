@@ -14,7 +14,7 @@ export function PostForm() {
   }, [state]);
 
   return (
-    <form ref={ref} action={action} className="space-y-3 rounded-md border bg-white p-4">
+    <form ref={ref} action={action} className="space-y-3 rounded-md border border-line bg-surface p-4">
       <Field label="Type" error={e.type}>
         <select name="type" className={inputClass}>
           <option value="PROJECT">Réalisation</option>
@@ -33,7 +33,7 @@ export function PostForm() {
       <Field label="Vidéo (lien YouTube ou Vimeo)" error={e.videoUrl}>
         <input name="videoUrl" placeholder="https://www.youtube.com/watch?v=..." className={inputClass} />
       </Field>
-      <button disabled={pending} className="rounded-md bg-blue-600 px-4 py-2 text-sm text-white disabled:opacity-50">
+      <button disabled={pending} className="rounded-md bg-brand px-4 py-2 text-sm text-white disabled:opacity-50">
         {pending ? "Publication…" : "Publier"}
       </button>
       {state.message && (

@@ -10,6 +10,7 @@ const initialState: LoginState = {};
 export default function LoginPage() {
   const searchParams = useSearchParams();
   const registered = searchParams.get("registered") === "1";
+  const passwordReset = searchParams.get("reset") === "1";
   const [state, formAction, pending] = useActionState(loginAction, initialState);
 
   return (
@@ -19,6 +20,12 @@ export default function LoginPage() {
       {registered && (
         <p className="text-sm text-green-600">
           Account created. You can log in now.
+        </p>
+      )}
+
+      {passwordReset && (
+        <p className="text-sm text-green-600">
+          Password updated. You can log in now.
         </p>
       )}
 
@@ -39,6 +46,10 @@ export default function LoginPage() {
         />
 
         {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+
+        <Link href="/forgot-password" className="text-sm underline">
+          Forgot your password?
+        </Link>
 
         <button
           type="submit"

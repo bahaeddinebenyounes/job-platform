@@ -126,6 +126,11 @@ export default async function JobApplicationsPage({ params, searchParams }: {
                         className={field}
                       />
                     )}
+                    {to === "INTERVIEW" && (
+                      <input type="url" name="meetingUrl" pattern="https://.*" maxLength={500}
+                        placeholder="Lien Meet (https://…)" className={field} />
+                    )}
+                    <input name="message" maxLength={1000} placeholder="Message au candidat (facultatif)" className={field} />
                     <button
                       className={`rounded-lg px-3 py-1.5 text-sm font-medium text-white transition ${
                         to === "REJECTED"

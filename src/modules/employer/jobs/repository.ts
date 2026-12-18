@@ -2,6 +2,10 @@ import { prisma } from "@/lib/prisma";
 import type { JobStatus } from "@/generated/prisma/client";
 import type { JobInput } from "./schemas";
 
+export type JobData = Omit<JobInput, "professionName" | "skillNames"> & {
+  professionId?: string; skillIds: string[];
+};
+
 const include = {
   place: true,
   profession: true,
@@ -25,14 +29,14 @@ export const jobRepository = {
   findOwned: (companyId: string, id: string) =>
     prisma.job.findFirst({ where: { id, companyId }, include }),
 
-  create: (companyId: string, data: JobInput) => {
+  create: (companyId: string, data: JobData) => {
     const { skillIds, ...rest } = data;
     return prisma.job.create({
       data: { ...rest, companyId, skills: { create: skillIds.map((skillId) => ({ skillId })) } },
     });
   },
 
-  update: (companyId: string, id: string, data: JobInput) =>
+  update: (companyId: string, id: string, data: JobData) =>
     prisma.$transaction(async (tx) => {
       const owned = await tx.job.findFirst({ where: { id, companyId }, select: { id: true } });
       if (!owned) return null;
